@@ -71,16 +71,28 @@ const Hero: React.FC = () => {
                 <span>↗</span>
               </a>
 
-              {PersonalInfo.cvUrl && (
-                <a
-                  href={asset(PersonalInfo.cvUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="art-button-secondary"
-                >
-                  Resume ↗
-                </a>
-              )}
+{PersonalInfo.cvUrl && (
+  <div className="art-resume-group">
+    <a
+      href={asset(PersonalInfo.cvUrl)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="art-button-secondary"
+    >
+      Resume ↗
+    </a>
+
+    <a
+      href={asset(PersonalInfo.cvUrl)}
+      download="Antara_Tripathi_CV.pdf"
+      className="art-resume-download"
+      aria-label="Download resume as PDF"
+      data-tooltip="DOWNLOAD CV"
+    >
+      <Icon name="download" size={19} />
+    </a>
+  </div>
+)}
 
             </div>
 

@@ -171,6 +171,7 @@ const Contact: React.FC = () => {
 
                 {PersonalInfo.cvUrl && (
                   <div className="contact-link-row">
+
                     <a
                       href={asset(PersonalInfo.cvUrl)}
                       target="_blank"
@@ -201,6 +202,17 @@ const Contact: React.FC = () => {
                         ↗
                       </span>
                     </a>
+
+                    <a
+                      href={asset(PersonalInfo.cvUrl)}
+                      download="Antara_Tripathi_CV.pdf"
+                      className="contact-download-cv"
+                      aria-label="Download resume as PDF"
+                      title="Download CV"
+                    >
+                      <Icon name="download" size={17} />
+                    </a>
+
                   </div>
                 )}
 
