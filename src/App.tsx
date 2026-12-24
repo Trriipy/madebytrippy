@@ -1,10 +1,13 @@
+
 import React, { useEffect, useState } from "react";
 
 import Nav from "./Components/Nav";
 import Hero from "./Components/Hero";
 import ProjectsSection from "./Components/ProjectsSection";
-import NarrativeSection from "./Components/NarrativeSection";import ProjectCaseStudy from "./Components/ProjectCaseStudy";
+import ProjectCaseStudy from "./Components/ProjectCaseStudy";
+import NarrativeSection from "./Components/NarrativeSection";
 import DocumentsSection from "./Components/DocumentsSection";
+import Recommendations from "./Components/Recommendations";
 import About from "./Components/About";
 import Contact from "./Components/Contact";
 import Footer from "./Components/Footer";
@@ -71,6 +74,7 @@ const App: React.FC = () => {
               <NarrativeSection />
               <DocumentsSection />
               <About />
+              <Recommendations />
               <Contact />
             </>
           )}

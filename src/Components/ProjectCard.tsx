@@ -7,7 +7,6 @@ const ProjectCard: React.FC<{
   project: Project;
   index: number;
 }> = ({ project, index }) => {
-
   const cover =
     project.cover ||
     project.media.find(
@@ -36,11 +35,8 @@ const ProjectCard: React.FC<{
         } as React.CSSProperties
       }
     >
-
       <div className="project-cover">
-
         <div className="project-placeholder">
-
           <div className="project-placeholder-pattern" />
 
           <div className="project-placeholder-top">
@@ -49,7 +45,6 @@ const ProjectCard: React.FC<{
           </div>
 
           <div className="project-placeholder-art">
-
             <svg
               viewBox="0 0 100 100"
               fill="none"
@@ -87,14 +82,12 @@ const ProjectCard: React.FC<{
                 fill="#09090D"
               />
             </svg>
-
           </div>
 
           <div className="project-placeholder-bottom">
             <small>PREVIEW PENDING</small>
             <strong>{number}</strong>
           </div>
-
         </div>
 
         {cover && (
@@ -115,13 +108,10 @@ const ProjectCard: React.FC<{
         </div>
 
         <span className="project-cover-corner" />
-
       </div>
 
       <div className="project-copy">
-
         <div className="project-card-meta">
-
           <span className="project-kicker">
             {project.category}
           </span>
@@ -131,7 +121,6 @@ const ProjectCard: React.FC<{
               {project.status}
             </span>
           )}
-
         </div>
 
         <h3>{project.name}</h3>
@@ -152,6 +141,7 @@ const ProjectCard: React.FC<{
 
         <div className="project-action">
           <span>VIEW CASE STUDY</span>
+
           <span
             className="project-action-arrow"
             aria-hidden="true"
@@ -159,9 +149,7 @@ const ProjectCard: React.FC<{
             ↗
           </span>
         </div>
-
       </div>
-
     </a>
   );
 };
