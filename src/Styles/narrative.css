@@ -1,0 +1,255 @@
+
+/* =========================================
+   NARRATIVE DESIGN — MADEBYTRIPPY
+   ========================================= */
+
+.narrative-section {
+  background: #09090d;
+  color: #f5f0fa;
+  border-top: 1px solid #30223d;
+  scroll-margin-top: 90px;
+}
+
+.narrative-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 75px 60px;
+}
+
+.narrative-kicker {
+  color: #b7ff45;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.narrative-inner > h2 {
+  color: #ff2e93;
+  font-size: clamp(36px, 6vw, 85px);
+  line-height: 1;
+  letter-spacing: -2px;
+  font-weight: 900;
+  margin: 0 0 18px;
+}
+
+.narrative-intro {
+  color: #aaa2b4;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 35px;
+}
+
+.narrative-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.narrative-card {
+  position: relative;
+  border: 1px solid #9747ff;
+  background: #100d16;
+  padding: 25px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.narrative-card:not(.narrative-locked):hover {
+  border-color: #ff2e93;
+  box-shadow: 5px 5px 0 rgba(151, 71, 255, 0.2);
+}
+
+.narrative-card-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.narrative-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #9747ff;
+  background: #191021;
+  border: 1px solid #493052;
+}
+
+.narrative-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.narrative-card-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #f5f0fa;
+}
+
+.narrative-card-header p {
+  color: #aaa2b4;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.narrative-number {
+  margin-left: auto;
+  align-self: flex-start;
+  font-family: monospace;
+  font-size: 12px;
+  color: #9747ff;
+  white-space: nowrap;
+}
+
+.narrative-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.narrative-play,
+.narrative-breakdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 13px 20px;
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.narrative-play {
+  background: #ff2e93;
+  border: 1px solid #ff2e93;
+  color: #09090d;
+}
+
+.narrative-breakdown {
+  background: transparent;
+  border: 1px solid #9747ff;
+  color: #f5f0fa;
+}
+
+.narrative-play:not(:disabled):hover {
+  background: #b7ff45;
+  border-color: #b7ff45;
+  box-shadow: 4px 4px 0 #9747ff;
+}
+
+.narrative-breakdown:not(:disabled):hover {
+  background: #9747ff;
+  color: #09090d;
+}
+
+.narrative-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.narrative-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaa2b4;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+.narrative-status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background: #b7ff45;
+  box-shadow: 0 0 8px #b7ff45;
+}
+
+.narrative-locked {
+  border-color: #493052;
+  background: #0d0b11;
+}
+
+.narrative-locked .narrative-card-header h3 {
+  color: #aaa2b4;
+}
+
+.narrative-locked .narrative-icon {
+  opacity: 0.65;
+}
+
+.narrative-end {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #493052;
+  color: #b7ff45;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .narrative-inner {
+    padding: 60px 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .narrative-inner {
+    padding: 45px 24px;
+  }
+
+  .narrative-card {
+    padding: 18px;
+  }
+
+  .narrative-card-header {
+    gap: 12px;
+  }
+
+  .narrative-card-header h3 {
+    font-size: 18px;
+  }
+
+  .narrative-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .narrative-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .narrative-actions > * {
+    flex: 1 1 100%;
+  }
+
+  .narrative-number {
+    display: none;
+  }
+
+  .narrative-status {
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .narrative-section * {
+    transition: none;
+  }
+}

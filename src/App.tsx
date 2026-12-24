@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Nav from "./Components/Nav";
 import Hero from "./Components/Hero";
 import ProjectsSection from "./Components/ProjectsSection";
-import ProjectCaseStudy from "./Components/ProjectCaseStudy";
+import NarrativeSection from "./Components/NarrativeSection";import ProjectCaseStudy from "./Components/ProjectCaseStudy";
 import DocumentsSection from "./Components/DocumentsSection";
 import About from "./Components/About";
 import Contact from "./Components/Contact";
@@ -68,6 +68,7 @@ const App: React.FC = () => {
             <>
               <Hero />
               <ProjectsSection />
+              <NarrativeSection />
               <DocumentsSection />
               <About />
               <Contact />

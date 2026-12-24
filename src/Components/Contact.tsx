@@ -258,7 +258,7 @@ const Contact: React.FC = () => {
         </div>
 
         <div className="contact-bottomline">
-          <span>AWAITING NEW QUEST //</span>
+          <span>AWAITING NEW QUESTS! //</span>
           <span>■ ■ ■</span>
         </div>
 
