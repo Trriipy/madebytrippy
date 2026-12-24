@@ -28,7 +28,7 @@ const NarrativeSection: React.FC = () => {
     >
       <div className="narrative-inner">
         <div className="narrative-kicker">
-          NARRATIVE DESIGN // INTERACTIVE FICTION
+          {"NARRATIVE DESIGN // INTERACTIVE FICTION"}
         </div>
 
         <h2 id="narrative-heading">
@@ -134,7 +134,7 @@ const NarrativeSection: React.FC = () => {
 
                   <div className="narrative-status">
                     <span className="narrative-status-dot" />
-                    STATUS // ARCHIVE RECOVERY IN PROGRESS
+                    {"STATUS // ARCHIVE RECOVERY IN PROGRESS"}
                   </div>
                 </>
               )}
