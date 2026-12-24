@@ -1,0 +1,773 @@
+/* ========================================
+   HIDDEN COLLECTIBLES
+   ======================================== */
+
+.stash-object {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: #191321;
+  border: 1px solid #493052;
+  cursor: pointer;
+  vertical-align: middle;
+  margin: 4px 8px;
+  transition: transform 0.15s;
+  position: relative;
+  z-index: 2;
+}
+
+.stash-object:hover {
+  transform: rotate(-8deg) scale(1.1);
+  border-color: #b7ff45;
+}
+
+.stash-object:focus-visible,
+.stash-panel button:focus-visible,
+.stash-tabs button:focus-visible {
+  outline: 2px solid #ff2e93;
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   EXPLORER MENU
+   ======================================== */
+
+.stash-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.stash-tabs button,
+.stash-panel button {
+  background: #191321;
+  color: #f5f0f7;
+  border: 1px solid #493052;
+  padding: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.stash-tabs button {
+  flex: 1;
+  font-size: 11px;
+}
+
+.stash-tabs button[aria-pressed="true"],
+.stash-grid button[aria-pressed="true"] {
+  border-color: #b7ff45;
+  color: #b7ff45;
+}
+
+.stash-panel {
+  color: #f5f0f7;
+}
+
+.stash-panel small,
+.stash-notice small {
+  display: block;
+  color: #b7ff45;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.stash-panel p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #aaa2b4;
+  margin: 10px 0;
+}
+
+.stash-panel strong {
+  color: #ff2e93;
+}
+
+
+/* ========================================
+   INVENTORY
+   ======================================== */
+
+.stash-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 16px 0;
+}
+
+.stash-grid button {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  padding: 3px;
+}
+
+.stash-grid svg {
+  max-width: 100%;
+}
+
+.stash-detail {
+  background: #191321;
+  border: 1px solid #493052;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.stash-stat {
+  margin: 12px 0;
+  font-size: 12px;
+}
+
+.stash-stat > div {
+  height: 7px;
+  background: #30243d;
+  margin-top: 5px;
+}
+
+.stash-stat i {
+  display: block;
+  height: 100%;
+}
+
+
+/* ========================================
+   QUEST ACTIONS
+   ======================================== */
+
+.stash-panel .stash-action {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  border-color: #b7ff45;
+}
+
+.stash-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   ITEM ACQUISITION NOTIFICATIONS
+   ======================================== */
+
+.stash-notice {
+  position: fixed;
+  left: 16px;
+  bottom: 24px;
+  z-index: 230;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #191321;
+  color: #f5f0f7;
+  border: 1px solid #b7ff45;
+  padding: 14px;
+  width: min(320px, calc(100vw - 110px));
+  box-shadow: 4px 4px #9747ff;
+}
+
+.stash-notice strong {
+  display: block;
+}
+
+.stash-notice p {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.stash-notice button {
+  background: none;
+  border: 0;
+  color: #ff2e93;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.stash-notice svg {
+  flex: none;
+}
+
+
+/* ========================================
+   MR. TRINKETS — NPC PROFILE
+   ======================================== */
+
+.trinkets-profile {
+  color: #f5f0f7;
+}
+
+.trinkets-profile h2 {
+  color: #ff2e93;
+  margin: 18px 0 6px;
+  font-size: 32px;
+  letter-spacing: -1.5px;
+}
+
+.trinkets-profile h2 span {
+  color: #ff2e93;
+}
+
+.trinkets-title {
+  font-family: "VT323", monospace;
+  font-size: 19px;
+  color: #b7ff45;
+  line-height: 1.2;
+}
+
+.trinkets-profile .trinkets-identity {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #aaa2b4;
+  margin: 8px 0 18px;
+}
+
+
+/* ========================================
+   ANIMATED NPC PORTRAIT
+   ======================================== */
+
+.trinkets-portrait {
+  margin: 12px 0 18px;
+  background: #191321;
+  border: 1px solid #493052;
+  overflow: hidden;
+}
+
+.trinkets-portrait-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #493052;
+  font-family: "VT323", monospace;
+  font-size: 13px;
+  color: #91869e;
+}
+
+.trinkets-portrait-header span:last-child {
+  color: #b7ff45;
+}
+
+.stash-panel .trinkets-scene {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  background: #191321;
+  cursor: pointer;
+}
+
+.trinkets-scene svg {
+  display: block;
+  width: 100%;
+  max-height: 190px;
+  overflow: visible;
+}
+
+.stash-panel .trinkets-scene:hover {
+  background: #211b2b;
+}
+
+.trinkets-animation-caption {
+  text-align: center;
+  padding: 9px 6px;
+  border-top: 1px solid #493052;
+  font-family: "VT323", monospace;
+  font-size: 14px;
+  color: #91869e;
+}
+
+.trinkets-tap-hint {
+  padding: 8px 10px;
+  text-align: center;
+  font-family: "VT323", monospace;
+  font-size: 14px;
+  color: #91869e;
+}
+
+
+/* ========================================
+   BEHAVIOUR ARCHIVE
+   ======================================== */
+
+.trinkets-behaviour-archive {
+  padding: 12px;
+  border-top: 1px solid #493052;
+  background: #101016;
+}
+
+.trinkets-archive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: "VT323", monospace;
+  font-size: 15px;
+  color: #b7ff45;
+}
+
+.trinkets-archive-header span:last-child {
+  color: #91869e;
+}
+
+.trinkets-behaviour-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.stash-panel .trinkets-behaviour-grid button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 8px;
+  background: #191321;
+  border: 1px solid #493052;
+  border-radius: 0;
+  color: #aaa2b4;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.trinkets-behaviour-grid button span {
+  color: #9747ff;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.stash-panel .trinkets-behaviour-grid
+button[aria-pressed="true"] {
+  border-color: #b7ff45;
+  color: #b7ff45;
+}
+
+.trinkets-behaviour-grid
+button[aria-pressed="true"] span {
+  color: #b7ff45;
+}
+
+.stash-panel .trinkets-behaviour-grid
+button:hover:not(:disabled) {
+  border-color: #ff2e93;
+  color: #ff2e93;
+}
+
+.stash-panel .trinkets-behaviour-grid
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.trinkets-behaviour-grid button:focus-visible,
+.trinkets-return-live:focus-visible {
+  outline: 2px solid #ff2e93;
+  outline-offset: 2px;
+}
+
+.trinkets-portrait .trinkets-archive-note {
+  margin: 10px 0 0;
+  color: #91869e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.stash-panel .trinkets-return-live {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid #493052;
+  border-radius: 0;
+  background: #191321;
+  color: #b7ff45;
+  font-family: "VT323", monospace;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.stash-panel .trinkets-return-live:hover {
+  border-color: #b7ff45;
+}
+
+
+/* ========================================
+   CHARACTER PERSONALITY STATS
+   ======================================== */
+
+.trinkets-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  border-top: 1px solid #493052;
+  padding-top: 18px;
+  margin: 18px 0;
+}
+
+.trinkets-stat-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.trinkets-stat-name {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.trinkets-stat-track {
+  width: 100%;
+  height: 7px;
+  background: #30243d;
+}
+
+.trinkets-stat-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.trinkets-stat-value {
+  font-family: "VT323", monospace;
+  font-size: 14px;
+  text-align: right;
+  color: #91869e;
+}
+
+
+/* ========================================
+   HIGHLIGHTED CHARACTER BACKSTORY
+   ======================================== */
+
+.trinkets-backstory {
+  background: #191321;
+  border-left: 2px solid #9747ff;
+  padding: 14px;
+  margin-top: 22px;
+}
+
+.trinkets-profile .trinkets-backstory p {
+  margin: 0;
+  color: #aaa2b4;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   BASE ANIMATION SYSTEM
+   ======================================== */
+
+.trinkets-tail {
+  transform-origin: 65px 90px;
+  animation: trinkets-tail-wag 1.8s ease-in-out infinite;
+}
+
+.trinkets-head {
+  transform-origin: 125px 70px;
+}
+
+.trinkets-eyes {
+  transform-origin: 130px 57px;
+  animation: trinkets-blink 4s infinite;
+}
+
+.trinkets-float {
+  animation: trinkets-float 1.8s ease-in-out infinite;
+}
+
+
+/* ========================================
+   BEHAVIOUR 01 — ON THE LOOKOUT
+   ======================================== */
+
+.mode-idle .trinkets-head {
+  animation: trinkets-look 3.6s ease-in-out infinite;
+}
+
+
+/* ========================================
+   BEHAVIOUR 02 — SHINY OBSESSION
+   ======================================== */
+
+.mode-sniff .trinkets-head {
+  animation: trinkets-sniff-head 3.6s infinite;
+}
+
+.mode-sniff .trinkets-sniff {
+  animation: trinkets-sniff-text 3.6s infinite;
+}
+
+.mode-sniff .trinkets-crystal {
+  animation: trinkets-crystal-bounce 3.6s infinite;
+}
+
+
+/* ========================================
+   BEHAVIOUR 03 — MY PRECIOUS
+   ======================================== */
+
+.mode-hug .trinkets-head {
+  animation: trinkets-hug 1.5s ease-in-out infinite;
+}
+
+.mode-hug .trinkets-crystal {
+  transform: translate(-48px, 5px);
+}
+
+.mode-hug .trinkets-tail {
+  animation-duration: 0.6s;
+}
+
+
+/* ========================================
+   BEHAVIOUR 04 — DO NOT DISTURB
+   ======================================== */
+
+.mode-sleep .trinkets-head {
+  transform: translate(7px, 18px) rotate(8deg);
+}
+
+.mode-sleep .trinkets-eyes {
+  animation: none;
+  transform: scaleY(0.2);
+}
+
+.mode-sleep .trinkets-body {
+  transform-origin: 90px 110px;
+  animation: trinkets-breathe 2.5s ease-in-out infinite;
+}
+
+.mode-sleep .trinkets-tail {
+  animation-duration: 5s;
+}
+
+
+/* ========================================
+   SECRET REACTION — HALF AWAKE
+   ======================================== */
+
+.mode-awake .trinkets-head {
+  animation: trinkets-wake-up 2.5s ease-in-out forwards;
+}
+
+.mode-awake .trinkets-eyes {
+  animation: none;
+}
+
+.mode-awake .trinkets-tail {
+  animation-duration: 4s;
+}
+
+
+/* ========================================
+   SECRET REACTION — ANNOYED
+   ======================================== */
+
+.mode-annoyed .trinkets-head {
+  animation: trinkets-angry 0.2s infinite;
+}
+
+.mode-annoyed .trinkets-tail {
+  animation-duration: 0.3s;
+}
+
+.mode-annoyed .trinkets-eyes {
+  animation: none;
+  transform: scaleY(0.65);
+}
+
+
+/* ========================================
+   ANIMATION KEYFRAMES
+   ======================================== */
+
+@keyframes trinkets-tail-wag {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes trinkets-blink {
+  0%, 85%, 95%, 100% {
+    transform: scaleY(1);
+  }
+
+  90% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes trinkets-look {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-6px) rotate(-5deg);
+  }
+
+  75% {
+    transform: translateX(5px) rotate(5deg);
+  }
+}
+
+@keyframes trinkets-sniff-head {
+  0%, 20%, 65%, 100% {
+    transform: translate(0, 0);
+  }
+
+  35%, 55% {
+    transform: translate(8px, 9px);
+  }
+}
+
+@keyframes trinkets-sniff-text {
+  0%, 20%, 65%, 100% {
+    opacity: 0;
+  }
+
+  35%, 55% {
+    opacity: 1;
+  }
+}
+
+@keyframes trinkets-crystal-bounce {
+  0%, 50%, 100% {
+    transform: translateY(0);
+  }
+
+  70%, 85% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes trinkets-float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+@keyframes trinkets-hug {
+  0%, 100% {
+    transform: translate(-4px, 5px);
+  }
+
+  50% {
+    transform: translate(-4px, 9px);
+  }
+}
+
+@keyframes trinkets-breathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(1.035);
+  }
+}
+
+@keyframes trinkets-wake-up {
+  0% {
+    transform: translate(7px, 18px) rotate(8deg);
+  }
+
+  30% {
+    transform: translate(0, 3px) rotate(-5deg);
+  }
+
+  60% {
+    transform: translate(0, 6px);
+  }
+
+  100% {
+    transform: translate(0, 8px);
+  }
+}
+
+@keyframes trinkets-angry {
+  0%, 100% {
+    transform: translateX(-1px);
+  }
+
+  50% {
+    transform: translateX(1px);
+  }
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 380px) {
+
+  .trinkets-stat-row {
+    grid-template-columns: 100px minmax(0, 1fr) 38px;
+    gap: 5px;
+  }
+
+  .trinkets-stat-name {
+    font-size: 10px;
+  }
+
+  .trinkets-stat-value {
+    font-size: 12px;
+  }
+
+  .stash-panel .trinkets-behaviour-grid button {
+    font-size: 10px;
+    padding: 8px 6px;
+    gap: 5px;
+  }
+
+  .trinkets-archive-header {
+    font-size: 13px;
+  }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY — REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .stash-object {
+    transition: none;
+  }
+
+  .trinkets-scene *,
+  .trinkets-stat-fill,
+  .trinkets-behaviour-grid button {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}

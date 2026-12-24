@@ -1,0 +1,179 @@
+
+/* ========================================
+   FOOTER / END CREDITS
+   ======================================== */
+
+.art-footer {
+  background: #09090d;
+  color: #f1edf5;
+}
+
+.art-footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 50px 48px 25px;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-wordmark {
+  display: inline-block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -4px;
+  color: #ff2e93;
+  text-decoration: none;
+}
+
+.footer-wordmark span {
+  color: #b7ff45;
+}
+
+.footer-main p {
+  color: #aaa2b4;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 15px;
+  max-width: 500px;
+}
+
+.footer-back-top {
+  display: inline-block;
+  border: 1px solid #9747ff;
+  padding: 12px 18px;
+  color: #b7ff45;
+  font-family: "VT323", monospace;
+  font-size: 19px;
+  text-decoration: none;
+  transition: background 150ms, color 150ms;
+}
+
+.footer-back-top:hover {
+  background: #b7ff45;
+  color: #09090d;
+  border-color: #b7ff45;
+}
+
+/* Little mascot */
+
+.footer-mascot-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  margin: 45px 0 30px;
+}
+
+.footer-mascot {
+  display: block;
+  padding: 10px;
+  width: 100px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.footer-mascot svg {
+  width: 100%;
+  display: block;
+}
+
+.footer-mascot:hover {
+  transform: translateY(-7px) rotate(-5deg);
+}
+
+.footer-mascot-area > span {
+  color: #91869e;
+  font-family: "VT323", monospace;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.footer-mascot-message {
+  position: absolute;
+  bottom: 100%;
+  background: #191321;
+  border: 1px solid #b7ff45;
+  box-shadow: 4px 4px 0 #9747ff;
+  color: #b7ff45;
+  padding: 12px 18px;
+  max-width: 90%;
+  text-align: center;
+  font-family: "VT323", monospace;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+/* End credits */
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #493052;
+  padding-top: 22px;
+  color: #91869e;
+  font-family: "VT323", monospace;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.footer-bottom span:last-child {
+  color: #9747ff;
+}
+
+@media (max-width: 760px) {
+  .art-footer-inner {
+    padding: 35px 24px 20px;
+  }
+
+  .footer-wordmark {
+    font-size: 40px;
+  }
+
+  .footer-bottom {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-mascot,
+  .footer-back-top {
+    transition: none;
+  }
+
+  .footer-mascot:hover {
+    transform: none;
+  }
+}
+
+.mascot-close {
+  display: block;
+  margin: 8px auto 0;
+  background: transparent;
+  border: 0;
+  color: #ff2e93;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.footer-mascot:active {
+  transform: scale(0.9);
+}
+
+.footer-mascot:focus-visible {
+  outline: 2px dashed #b7ff45;
+  outline-offset: 5px;
+}

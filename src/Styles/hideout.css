@@ -1,0 +1,883 @@
+/* ========================================
+   SECRET AREA — BASE
+   ======================================== */
+
+.hideout-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #09090d;
+  color: #f5f0f7;
+  font-family: "Inter", sans-serif;
+  overscroll-behavior: contain;
+  scrollbar-color: #9747ff #191321;
+}
+
+.hideout-screen * {
+  box-sizing: border-box;
+}
+
+.hideout-screen button,
+.hideout-screen a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hideout-screen button {
+  cursor: pointer;
+}
+
+.hideout-screen button:focus-visible,
+.hideout-screen a:focus-visible,
+.hideout-screen summary:focus-visible {
+  outline: 2px solid #b7ff45;
+  outline-offset: 4px;
+}
+
+.hideout-screen a {
+  text-decoration: none;
+}
+
+.hideout-screen p {
+  color: #aaa2b4;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+.hideout-eyebrow {
+  font-family: "VT323", monospace;
+  color: #b7ff45;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+.hideout-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 70px;
+  padding: 14px 5%;
+  background: #100d17;
+  border-bottom: 1px solid #493052;
+}
+
+.hideout-brand {
+  color: #ff2e93;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.hideout-header > span {
+  color: #91869e;
+  font-family: "VT323", monospace;
+  font-size: 17px;
+}
+
+.hideout-exit {
+  padding: 10px 14px;
+  border: 1px solid #9747ff;
+  color: #f5f0f7;
+  font-size: 12px;
+}
+
+.hideout-exit:hover {
+  background: #9747ff;
+  color: #09090d;
+}
+
+
+/* ========================================
+   INTRODUCTION
+   ======================================== */
+
+.hideout-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 30px;
+}
+
+.hideout-introduction {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.hideout-introduction h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(45px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  margin: 18px 0;
+  color: #f5f0f7;
+}
+
+.hideout-introduction h1 em {
+  color: #ff2e93;
+  font-style: normal;
+}
+
+.hideout-introduction .hideout-subtitle {
+  color: #91869e;
+  font-family: "VT323", monospace;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.hideout-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "VT323", monospace;
+  color: #b7ff45;
+  font-size: 16px;
+}
+
+.hideout-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #b7ff45;
+  animation: hideout-pulse 2s infinite;
+}
+
+.hideout-note {
+  padding: 24px;
+  background: #17151f;
+  border-left: 3px solid #9747ff;
+  margin-bottom: 32px;
+}
+
+.hideout-note > span {
+  color: #b7ff45;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.hideout-note p {
+  max-width: 850px;
+  margin: 10px 0 0;
+}
+
+
+/* ========================================
+   INTERACTIVE ROOM
+   ======================================== */
+
+.hideout-room-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: "VT323", monospace;
+  color: #91869e;
+  font-size: 16px;
+  padding: 10px 0;
+}
+
+.hideout-room {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 620;
+  border: 1px solid #9747ff;
+  overflow: hidden;
+  background: #100d17;
+}
+
+.hideout-room-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hideout-hotspot {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #f5f0f7;
+}
+
+.hideout-hotspot-marker {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #b7ff45;
+  background: #09090d;
+  color: #b7ff45;
+  font-family: "VT323", monospace;
+  font-size: 28px;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  animation: hideout-hotspot-pulse 2.5s infinite;
+}
+
+.hideout-hotspot-label {
+  padding: 6px 9px;
+  background: #09090d;
+  border: 1px solid #493052;
+  color: #f5f0f7;
+  font-family: "VT323", monospace;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.hideout-hotspot:hover .hideout-hotspot-marker,
+.hideout-hotspot.is-selected .hideout-hotspot-marker {
+  transform: scale(1.15);
+  background: #b7ff45;
+  color: #09090d;
+}
+
+.hideout-hotspot:hover .hideout-hotspot-label,
+.hideout-hotspot.is-selected .hideout-hotspot-label {
+  border-color: #b7ff45;
+  color: #b7ff45;
+}
+
+
+/* ========================================
+   ENVIRONMENTAL ANIMATIONS
+   ======================================== */
+
+.hideout-floating-crystal {
+  animation: hideout-float 3s ease-in-out infinite;
+}
+
+.hideout-floating-moon {
+  animation: hideout-float 4s ease-in-out infinite;
+}
+
+.hideout-blink {
+  animation: hideout-pulse 2s infinite;
+}
+
+.hideout-raccoon-tail {
+  transform-origin: 40px 30px;
+  animation: hideout-tail 2s ease-in-out infinite;
+}
+
+@keyframes hideout-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes hideout-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes hideout-tail {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes hideout-hotspot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(183, 255, 69, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px rgba(183, 255, 69, 0);
+  }
+}
+
+
+/* ========================================
+   NPC DIALOGUE
+   ======================================== */
+
+.hideout-dialogue {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #191321;
+  border: 1px solid #493052;
+  border-top: 0;
+  padding: 20px;
+}
+
+.hideout-dialogue-avatar {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #493052;
+}
+
+.hideout-dialogue-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hideout-dialogue > div:nth-child(2) {
+  flex: 1;
+}
+
+.hideout-dialogue span {
+  color: #ff2e93;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.hideout-dialogue p {
+  margin: 4px 0 0;
+}
+
+.hideout-dialogue button {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid #9747ff;
+  color: #f5f0f7;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.hideout-dialogue button:hover {
+  border-color: #b7ff45;
+  color: #b7ff45;
+}
+
+
+/* ========================================
+   AREA NAVIGATION
+   ======================================== */
+
+.hideout-area-navigation,
+.hideout-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.hideout-area-navigation button,
+.hideout-filters button {
+  padding: 10px 14px;
+  background: #17151f;
+  border: 1px solid #493052;
+  color: #aaa2b4;
+  font-size: 12px;
+}
+
+.hideout-area-navigation button:hover,
+.hideout-filters button:hover {
+  border-color: #ff2e93;
+  color: #ff2e93;
+}
+
+.hideout-area-navigation button[aria-pressed="true"],
+.hideout-filters button[aria-pressed="true"] {
+  border-color: #b7ff45;
+  color: #b7ff45;
+}
+
+
+/* ========================================
+   OBJECT INSPECTION
+   ======================================== */
+
+.hideout-inspection {
+  background: #101016;
+  border: 1px solid #493052;
+  padding: 28px;
+  margin-top: 26px;
+  animation: hideout-panel-enter 0.25s ease-out;
+}
+
+.hideout-inspection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #493052;
+  margin-bottom: 24px;
+}
+
+.hideout-inspection-header span {
+  color: #b7ff45;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.hideout-inspection-header button {
+  border: 0;
+  background: transparent;
+  color: #ff2e93;
+  font-size: 26px;
+}
+
+.hideout-inspection h2 {
+  font-family: "Space Grotesk", sans-serif;
+  color: #ff2e93;
+  font-size: clamp(28px, 4vw, 48px);
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+}
+
+.hideout-inspection h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  margin: 10px 0;
+  color: #f5f0f7;
+}
+
+@keyframes hideout-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   TREASURE COLLECTION
+   ======================================== */
+
+.hideout-treasure-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hideout-treasure {
+  padding: 18px;
+  background: #191321;
+  border: 1px solid #493052;
+}
+
+.hideout-treasure-symbol {
+  display: grid;
+  place-items: center;
+  min-height: 85px;
+  font-size: 60px;
+  margin-bottom: 14px;
+}
+
+.hideout-treasure small,
+.hideout-creative-content small {
+  font-family: "VT323", monospace;
+  font-size: 17px;
+}
+
+.hideout-treasure h3 {
+  font-size: 17px;
+}
+
+.hideout-treasure p {
+  font-size: 12px;
+}
+
+
+/* ========================================
+   CREATIVE ARCHIVE
+   ======================================== */
+
+.hideout-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.hideout-creative-card {
+  background: #191321;
+  border: 1px solid #493052;
+  overflow: hidden;
+}
+
+.hideout-creative-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #09090d;
+}
+
+.hideout-creative-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  aspect-ratio: 4 / 3;
+  background: #211b2b;
+  border-bottom: 1px solid #493052;
+}
+
+.hideout-creative-placeholder > span {
+  color: #9747ff;
+  font-size: 72px;
+}
+
+.hideout-creative-placeholder small {
+  color: #91869e;
+  font-family: "VT323", monospace;
+  font-size: 16px;
+}
+
+.hideout-creative-content {
+  padding: 18px;
+}
+
+.hideout-medium {
+  display: block;
+  color: #91869e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.hideout-creative-content p {
+  font-size: 13px;
+}
+
+.hideout-creative-content a {
+  color: #b7ff45;
+  font-size: 13px;
+}
+
+.hideout-empty {
+  padding: 30px;
+  border: 1px dashed #493052;
+  color: #91869e;
+  font-size: 13px;
+  text-align: center;
+}
+
+.hideout-inspection .hideout-footnote {
+  margin-top: 25px;
+  font-size: 12px;
+  font-style: italic;
+  color: #91869e;
+}
+
+
+/* ========================================
+   ARCADE
+   ======================================== */
+
+.hideout-game-preview {
+  padding: 35px 25px;
+  margin-top: 22px;
+  border: 1px solid #9747ff;
+  background: #191321;
+  text-align: center;
+}
+
+.hideout-game-preview > span {
+  color: #b7ff45;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.hideout-game-preview p {
+  max-width: 520px;
+  margin: 12px auto;
+}
+
+.hideout-game-moon {
+  color: #b7ff45;
+  font-size: 110px;
+  line-height: 1.3;
+  animation: hideout-float 4s infinite;
+}
+
+.hideout-button {
+  display: inline-block;
+  background: #b7ff45;
+  border: 1px solid #b7ff45;
+  color: #09090d;
+  padding: 12px 20px;
+  margin-top: 16px;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.hideout-button:hover:not(:disabled) {
+  background: #ff2e93;
+  border-color: #ff2e93;
+}
+
+.hideout-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   CLASSIFIED FILES
+   ======================================== */
+
+.hideout-files {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hideout-files details {
+  background: #191321;
+  border: 1px solid #493052;
+}
+
+.hideout-files summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hideout-files summary::-webkit-details-marker {
+  display: none;
+}
+
+.hideout-files summary::after {
+  content: "+";
+  margin-left: auto;
+  color: #b7ff45;
+  font-size: 22px;
+}
+
+.hideout-files details[open] summary::after {
+  content: "−";
+}
+
+.hideout-files summary small {
+  color: #9747ff;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.hideout-files summary strong {
+  font-size: 14px;
+}
+
+.hideout-files details > div {
+  border-top: 1px solid #493052;
+  padding: 18px;
+}
+
+.hideout-files details > div > span {
+  color: #ff2e93;
+  font-family: "VT323", monospace;
+  font-size: 17px;
+}
+
+
+/* ========================================
+   RACCOON CORNER
+   ======================================== */
+
+.hideout-npc {
+  max-width: 420px;
+  margin-top: 24px;
+}
+
+
+/* ========================================
+   LOCKED ROOM
+   ======================================== */
+
+.hideout-locked {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px;
+}
+
+.hideout-locked h1 {
+  color: #ff2e93;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(36px, 6vw, 70px);
+  letter-spacing: -0.05em;
+}
+
+.hideout-locked p {
+  max-width: 440px;
+}
+
+.hideout-lock-symbol {
+  font-size: 100px;
+  color: #9747ff;
+}
+
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.hideout-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px 0 10px;
+  margin-top: 40px;
+  border-top: 1px solid #493052;
+}
+
+.hideout-footer span {
+  font-family: "VT323", monospace;
+  color: #91869e;
+  font-size: 15px;
+}
+
+.hideout-footer a {
+  color: #b7ff45;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 950px) {
+
+  .hideout-treasure-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hideout-archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .hideout-header {
+    padding: 12px 16px;
+  }
+
+  .hideout-header > span {
+    display: none;
+  }
+
+  .hideout-container {
+    padding: 30px 16px;
+  }
+
+  .hideout-introduction {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hideout-note {
+    padding: 18px;
+  }
+
+  .hideout-room-header {
+    font-size: 12px;
+  }
+
+  .hideout-hotspot-marker {
+    width: 26px;
+    height: 26px;
+    font-size: 20px;
+  }
+
+  .hideout-hotspot-label {
+    display: none;
+  }
+
+  .hideout-dialogue {
+    padding: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hideout-dialogue-avatar {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hideout-dialogue p {
+    font-size: 12px;
+  }
+
+  .hideout-inspection {
+    padding: 18px;
+  }
+
+  .hideout-treasure-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hideout-archive-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hideout-treasure {
+    padding: 12px;
+  }
+
+  .hideout-files summary {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .hideout-files summary strong {
+    font-size: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hideout-screen *,
+  .hideout-screen *::before,
+  .hideout-screen *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}

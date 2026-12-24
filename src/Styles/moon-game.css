@@ -1,0 +1,1076 @@
+
+/* ========================================
+   QUESTIONABLE CONCOCTIONS
+   TRINKETS LABS
+   ======================================== */
+
+.alchemy-game {
+  --lab-bg: #09090d;
+  --lab-panel: #191321;
+  --lab-border: #493052;
+  --lab-pink: #ff2e93;
+  --lab-purple: #9747ff;
+  --lab-green: #b7ff45;
+  --lab-text: #f5f0f7;
+  --lab-muted: #aaa2b4;
+
+  background: var(--lab-bg);
+  color: var(--lab-text);
+  border: 1px solid var(--lab-purple);
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.alchemy-game * {
+  box-sizing: border-box;
+}
+
+.alchemy-game button {
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.alchemy-game button:disabled {
+  cursor: default;
+}
+
+.alchemy-game button:focus-visible {
+  outline: 2px solid var(--lab-green);
+  outline-offset: 3px;
+}
+
+.alchemy-game p {
+  line-height: 1.7;
+}
+
+.lab-header,
+.lab-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  color: #91869e;
+  font-family: "VT323", monospace;
+  font-size: 15px;
+}
+
+.lab-header {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.lab-title {
+  padding: 24px 0 12px;
+}
+
+.lab-title small {
+  color: var(--lab-green);
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.alchemy-game .lab-title h2 {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--lab-pink);
+  font-size: clamp(32px, 5vw, 65px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.alchemy-game .lab-title p {
+  color: var(--lab-green);
+  font-family: "VT323", monospace;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+.lab-intro {
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+
+/* ========================================
+   LAB STATISTICS
+   ======================================== */
+
+.lab-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--lab-border);
+  margin-bottom: 20px;
+}
+
+.lab-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--lab-panel);
+}
+
+.lab-stats > div + div {
+  border-left: 1px solid var(--lab-border);
+}
+
+.lab-stats small {
+  font-family: "VT323", monospace;
+  color: #91869e;
+  font-size: 15px;
+}
+
+.lab-stats strong {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--lab-green);
+  font-size: 28px;
+}
+
+
+/* ========================================
+   LABORATORY ENVIRONMENT
+   ======================================== */
+
+.lab-scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--lab-panel);
+  border: 1px solid var(--lab-border);
+}
+
+.lab-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: "VT323", monospace;
+}
+
+.lab-scene.is-brewing {
+  border-color: var(--lab-green);
+}
+
+.lab-scene.is-forbidden {
+  border-color: #e9b94c;
+  box-shadow:
+    0 0 20px #e9b94c22,
+    inset 0 0 30px #9747ff22;
+  animation: lab-forbidden-flash 0.8s ease-out;
+}
+
+
+/* ========================================
+   CHARACTER ANIMATIONS
+   ======================================== */
+
+.lab-character {
+  transform-origin: 0 0;
+  animation: lab-idle 3s ease-in-out infinite;
+}
+
+.lab-tail {
+  transform-origin: 35px 35px;
+  animation: lab-tail-wag 2s ease-in-out infinite;
+}
+
+.lab-eyes {
+  transform-origin: 19px 17px;
+  animation: lab-blink 4s infinite;
+}
+
+.lab-character.lab-float {
+  animation: lab-float 2.6s ease-in-out infinite;
+}
+
+.lab-character.lab-angry {
+  animation: lab-shake 0.22s linear infinite;
+}
+
+.lab-character.lab-ascend {
+  animation: lab-ascend 3s ease-in-out infinite;
+}
+
+.lab-aura {
+  transform-origin: 0 -20px;
+  animation: lab-aura 2s ease-in-out infinite;
+}
+
+.lab-hearts {
+  animation: lab-heart-float 2s ease-in-out infinite;
+}
+
+.lab-glitch {
+  animation: lab-glitch 0.9s steps(2, end) infinite;
+}
+
+.lab-orbit {
+  animation: lab-heart-float 2.8s ease-in-out infinite;
+}
+
+.lab-eclipse {
+  animation: lab-aura 3s ease-in-out infinite;
+}
+
+.lab-cosmic-particle {
+  animation: lab-particle 2.2s ease-in-out infinite;
+}
+
+.lab-bubble {
+  animation: lab-bubble-rise 1.6s ease-out infinite;
+}
+
+.bubble-1 { animation-delay: 0.2s; }
+.bubble-2 { animation-delay: 0.4s; }
+.bubble-3 { animation-delay: 0.6s; }
+.bubble-4 { animation-delay: 0.8s; }
+.bubble-5 { animation-delay: 1s; }
+.bubble-6 { animation-delay: 1.2s; }
+
+.lab-steam {
+  animation: lab-steam 2.5s ease-in-out infinite;
+}
+
+.is-brewing .lab-cauldron {
+  transform-origin: 150px 220px;
+  animation: lab-cauldron-shake 0.25s linear infinite;
+}
+
+@keyframes lab-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes lab-tail-wag {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes lab-blink {
+  0%, 87%, 94%, 100% {
+    transform: scaleY(1);
+  }
+
+  90% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes lab-float {
+  0%, 100% {
+    transform: translateY(-22px);
+  }
+
+  50% {
+    transform: translateY(-45px);
+  }
+}
+
+@keyframes lab-ascend {
+  0%, 100% {
+    transform: translateY(-38px) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-65px) rotate(3deg);
+  }
+}
+
+@keyframes lab-shake {
+  0%, 100% {
+    transform: translateX(-2px);
+  }
+
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes lab-aura {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes lab-heart-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes lab-glitch {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.5;
+  }
+
+  30% {
+    transform: translateX(5px);
+    opacity: 0.9;
+  }
+
+  60% {
+    transform: translateX(-4px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes lab-bubble-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-65px);
+    opacity: 0;
+  }
+}
+
+@keyframes lab-steam {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translateY(-8px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes lab-cauldron-shake {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+
+@keyframes lab-particle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes lab-forbidden-flash {
+  0% {
+    box-shadow: 0 0 0 #e9b94c00;
+  }
+
+  40% {
+    box-shadow: 0 0 35px #e9b94c66;
+  }
+
+  100% {
+    box-shadow: 0 0 20px #e9b94c22;
+  }
+}
+
+
+/* ========================================
+   NPC DIALOGUE
+   ======================================== */
+
+.lab-dialogue {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: var(--lab-panel);
+  border: 1px solid var(--lab-border);
+  margin-bottom: 25px;
+}
+
+.lab-dialogue img {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border: 1px solid var(--lab-border);
+}
+
+.lab-dialogue small {
+  color: var(--lab-pink);
+  font-family: "VT323", monospace;
+  font-size: 17px;
+}
+
+.alchemy-game .lab-dialogue p {
+  margin: 5px 0 0;
+  color: var(--lab-text);
+  font-size: 13px;
+}
+
+
+/* ========================================
+   INGREDIENT COLLECTION
+   ======================================== */
+
+.lab-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--lab-green);
+  font-family: "VT323", monospace;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.lab-section-heading > span:last-child {
+  color: #91869e;
+}
+
+.lab-ingredients {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lab-ingredient {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 14px 8px;
+  color: var(--lab-text);
+  background: var(--lab-panel);
+  border: 1px solid var(--lab-border);
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.lab-ingredient svg {
+  display: block;
+  width: 65px;
+  max-width: 100%;
+  height: auto;
+}
+
+.lab-ingredient strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lab-ingredient small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #91869e;
+}
+
+.lab-ingredient-state {
+  color: var(--ingredient-color);
+  font-family: "VT323", monospace;
+  font-size: 15px;
+  margin-top: auto;
+}
+
+.lab-ingredient:hover:not(:disabled) {
+  border-color: var(--ingredient-color);
+  transform: translateY(-3px);
+}
+
+.lab-ingredient.is-selected {
+  background: #30243d;
+  border-color: var(--ingredient-color);
+  box-shadow: inset 0 -3px var(--ingredient-color);
+}
+
+.lab-ingredient:disabled:not(.is-selected) {
+  opacity: 0.5;
+}
+
+
+/* ========================================
+   MIXTURE SLOTS
+   ======================================== */
+
+.lab-mixture {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--lab-border);
+  background: #101016;
+}
+
+.lab-mixture > small {
+  color: var(--lab-green);
+  font-family: "VT323", monospace;
+  font-size: 17px;
+}
+
+.lab-mixture-slots {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lab-slot {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  aspect-ratio: 1;
+  background: var(--lab-bg);
+  border: 1px dashed var(--lab-border);
+  color: #61556d;
+  font-size: 25px;
+}
+
+.lab-slot.is-filled {
+  border-style: solid;
+  background: var(--lab-panel);
+}
+
+.lab-slot svg {
+  width: 80%;
+  height: auto;
+}
+
+.alchemy-game .lab-warning {
+  color: #e9b94c;
+  font-family: "VT323", monospace;
+  font-size: 17px;
+  margin-top: 15px;
+}
+
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lab-primary,
+.lab-secondary {
+  padding: 12px 17px;
+  font-size: 13px;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.lab-primary {
+  background: var(--lab-green);
+  color: var(--lab-bg);
+  border: 1px solid var(--lab-green);
+  font-weight: 700;
+}
+
+.lab-primary:hover:not(:disabled) {
+  background: var(--lab-pink);
+  border-color: var(--lab-pink);
+}
+
+.lab-secondary {
+  background: var(--lab-panel);
+  color: var(--lab-text);
+  border: 1px solid var(--lab-border);
+}
+
+.lab-secondary:hover:not(:disabled) {
+  border-color: var(--lab-green);
+  color: var(--lab-green);
+}
+
+.lab-primary:disabled,
+.lab-secondary:disabled {
+  opacity: 0.4;
+}
+
+
+/* ========================================
+   BREWING
+   ======================================== */
+
+.lab-brewing-status {
+  padding: 18px;
+  border: 1px solid var(--lab-green);
+  background: var(--lab-panel);
+}
+
+.lab-brewing-status > span {
+  color: var(--lab-green);
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.lab-brewing-track {
+  height: 8px;
+  margin-top: 12px;
+  background: #30243d;
+  overflow: hidden;
+}
+
+.lab-brewing-track > div {
+  height: 100%;
+  background: var(--lab-green);
+  animation-name: lab-brew-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes lab-brew-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+
+/* ========================================
+   RECIPE RESULT
+   ======================================== */
+
+.lab-result {
+  padding: 24px;
+  margin: 20px 0;
+  background: var(--lab-panel);
+  border: 1px solid var(--result-color);
+  animation: lab-result-enter 0.4s ease-out;
+}
+
+.lab-result > small {
+  color: var(--result-color);
+  font-family: "VT323", monospace;
+  font-size: 18px;
+}
+
+.lab-result-rarity {
+  color: var(--result-color);
+  font-family: "VT323", monospace;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.alchemy-game .lab-result h3 {
+  color: var(--result-color);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(25px, 4vw, 40px);
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+
+.lab-effect-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.lab-effect-tags span {
+  padding: 5px 9px;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+  color: var(--result-color);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.lab-forbidden-result {
+  background: linear-gradient(
+    135deg,
+    #211b2b,
+    #191321,
+    #30243d
+  );
+  border-width: 2px;
+  box-shadow: 0 0 25px #e9b94c22;
+}
+
+@keyframes lab-result-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   ALCHEMY JOURNAL
+   ======================================== */
+
+.lab-journal,
+.lab-rewards {
+  border: 1px solid var(--lab-border);
+  margin-top: 24px;
+  background: #101016;
+}
+
+.lab-panel-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 15px;
+  padding: 18px;
+  text-align: left;
+  border: 0;
+  color: var(--lab-text);
+  background: var(--lab-panel);
+}
+
+.lab-panel-toggle:hover {
+  background: #211b2b;
+}
+
+.lab-panel-toggle > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-panel-toggle strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+}
+
+.lab-panel-toggle small {
+  color: #91869e;
+  font-family: "VT323", monospace;
+  font-size: 16px;
+}
+
+.lab-panel-toggle > span {
+  color: var(--lab-green);
+  font-size: 24px;
+}
+
+.lab-progress {
+  height: 6px;
+  background: #30243d;
+}
+
+.lab-progress > div {
+  height: 100%;
+  background: var(--lab-green);
+  transition: width 0.3s;
+}
+
+.lab-journal-content {
+  padding: 18px;
+}
+
+.lab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 15px 0;
+}
+
+.lab-filters button {
+  padding: 7px 10px;
+  background: var(--lab-panel);
+  border: 1px solid var(--lab-border);
+  color: var(--lab-muted);
+  font-family: "VT323", monospace;
+  font-size: 15px;
+}
+
+.lab-filters button.is-active {
+  color: var(--lab-green);
+  border-color: var(--lab-green);
+}
+
+.lab-recipe-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lab-recipe {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--lab-panel);
+  border: 1px solid var(--lab-border);
+}
+
+.lab-recipe.is-discovered {
+  border-left: 3px solid var(--recipe-color);
+}
+
+.lab-recipe-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 42px;
+  background: var(--lab-bg);
+  color: #61556d;
+  font-size: 25px;
+}
+
+.is-discovered .lab-recipe-icon {
+  color: var(--recipe-color);
+}
+
+.lab-recipe-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-recipe-info > small {
+  display: block;
+  color: var(--recipe-color);
+  font-family: "VT323", monospace;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.lab-recipe-info > strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.alchemy-game .lab-recipe-info p {
+  font-size: 12px;
+  margin: 7px 0;
+}
+
+.lab-recipe-formula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.lab-recipe-formula span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--lab-bg);
+  border: 1px solid var(--lab-border);
+}
+
+.lab-recipe-formula svg {
+  width: 24px;
+  height: 24px;
+}
+
+.lab-recipe .lab-secondary {
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+
+/* ========================================
+   SCIENTIFIC CREDENTIALS
+   ======================================== */
+
+.lab-reward-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 15px;
+}
+
+.lab-reward {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--lab-panel);
+  border: 1px solid var(--lab-border);
+}
+
+.lab-reward > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--lab-bg);
+  color: #61556d;
+  font-size: 27px;
+}
+
+.lab-reward.is-earned {
+  border-color: var(--lab-green);
+}
+
+.lab-reward.is-earned > span {
+  color: var(--lab-green);
+}
+
+.lab-reward strong {
+  font-size: 13px;
+}
+
+.alchemy-game .lab-reward p {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+
+.lab-completion {
+  padding: 30px;
+  text-align: center;
+  border: 1px solid #e9b94c;
+  background: var(--lab-panel);
+  margin-top: 24px;
+}
+
+.lab-completion > span {
+  display: block;
+  font-size: 60px;
+  color: #e9b94c;
+}
+
+.alchemy-game .lab-completion h3 {
+  color: #e9b94c;
+  font-size: 28px;
+}
+
+.lab-footer {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid var(--lab-border);
+}
+
+
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
+
+@media (max-width: 850px) {
+  .lab-ingredients {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .alchemy-game {
+    padding: 12px;
+  }
+
+  .lab-header,
+  .lab-footer {
+    font-size: 12px;
+  }
+
+  .lab-title {
+    padding-top: 20px;
+  }
+
+  .lab-stats > div {
+    padding: 10px 7px;
+  }
+
+  .lab-stats small {
+    font-size: 12px;
+  }
+
+  .lab-stats strong {
+    font-size: 21px;
+  }
+
+  .lab-ingredients {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lab-ingredient {
+    padding: 10px 7px;
+  }
+
+  .lab-ingredient svg {
+    width: 50px;
+  }
+
+  .lab-ingredient strong {
+    font-size: 12px;
+  }
+
+  .lab-mixture {
+    padding: 12px;
+  }
+
+  .lab-mixture-slots {
+    gap: 5px;
+  }
+
+  .lab-slot {
+    flex: 1;
+    min-width: 0;
+    max-width: 60px;
+  }
+
+  .lab-dialogue {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .lab-dialogue img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .lab-dialogue small {
+    font-size: 14px;
+  }
+
+  .lab-primary,
+  .lab-actions .lab-secondary {
+    width: 100%;
+  }
+
+  .lab-result {
+    padding: 16px;
+  }
+
+  .lab-journal-content {
+    padding: 10px;
+  }
+
+  .lab-recipe-list,
+  .lab-reward-list {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-panel-toggle {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alchemy-game *,
+  .alchemy-game *::before,
+  .alchemy-game *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .lab-brewing-track > div {
+    width: 100%;
+  }
+}

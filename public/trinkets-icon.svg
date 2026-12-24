@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+  <!-- Background -->
+  <rect width="48" height="48" rx="8" fill="#191321"></rect>
+
+  <!-- Raccoon head and ears -->
+  <path d="M5 5H15V12H33V5H43V34H37V40H11V34H5Z" fill="#91869E"></path>
+
+  <!-- Raccoon mask -->
+  <path d="M5 18H19V23H29V18H43V30H29V26H19V30H5Z" fill="#30243D"></path>
+
+  <!-- Acid green eyes -->
+  <rect x="12" y="20" width="6" height="6" fill="#B7FF45"></rect>
+
+  <rect x="30" y="20" width="6" height="6" fill="#B7FF45"></rect>
+
+  <!-- Nose -->
+  <rect x="20" y="31" width="8" height="5" fill="#09090D"></rect>
+
+  <!-- Signature pink collar -->
+  <rect x="11" y="40" width="26" height="4" fill="#FF2E93"></rect>
+</svg>
