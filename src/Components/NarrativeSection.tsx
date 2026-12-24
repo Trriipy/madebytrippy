@@ -88,7 +88,7 @@ const NarrativeSection: React.FC = () => {
                 </div>
 
                 <span className="narrative-number">
-                  // {novel.id}
+                  {`// ${novel.id}`}
                 </span>
               </div>
 
