@@ -46,8 +46,6 @@ Create a production build:
 
 Creative direction, game concepts, narrative, interaction design and iterative playtesting by Antara Tripathi.
 
-Developed with AI-assisted programming and implementation.
-
 Originally adapted from the portfolio template by Solilius:
 https://github.com/solilius/portfolio-template
 
