@@ -96,7 +96,7 @@ export const PersonalInfo: AboutMeData = {
   ],
 
   contactText:
-    "I'm currently open to internships, entry-level roles and creative collaborations in game design, interactive media and digital experiences.",
+"I'm a recent graduate looking to get started in game design and interactive media. Open to internships, junior roles, creative collaborations and opportunities to learn from people in the industry.",
 };
 
 // ==========================================
@@ -114,6 +114,21 @@ export const socials: Link[] = [
     label: "GitHub",
     url: "https://github.com/Trriipy",
   },
+  {
+    icon: "discord",
+    label: "Discord",
+    url: "https://discord.com/users/321572272563421185",
+  },
+  {
+    icon: "twitch",
+    label: "Twitch",
+    url: "https://www.twitch.tv/trriipyx",
+  },
+  {
+  icon: "email",
+  label: "Email",
+  url: "mailto: anttrips@gmail.com",
+},
 ];
 
 // ==========================================

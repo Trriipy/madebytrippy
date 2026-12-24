@@ -1,6 +1,7 @@
 
 /* ========================================
    CONTACT / OPEN CHANNEL
+   V4.2.3 - Social UI Refinement
    ======================================== */
 
 .art-contact {
@@ -8,6 +9,10 @@
   color: #09090d;
   border-block: 2px solid #09090d;
   scroll-margin-top: 90px;
+}
+
+.art-contact * {
+  box-sizing: border-box;
 }
 
 .art-contact-inner {
@@ -41,6 +46,10 @@
   gap: 80px;
   padding: 60px 0;
 }
+
+/* ========================================
+   LEFT SIDE / CONTACT COPY
+   ======================================== */
 
 .contact-copy h2 {
   font-family: "Space Grotesk", sans-serif;
@@ -89,76 +98,210 @@
   line-height: 1.2;
 }
 
+/* ========================================
+   RIGHT SIDE / CONNECTION PANEL
+   ======================================== */
+
 .contact-right {
   position: relative;
-  padding-top: 100px;
+  padding-top: 85px;
+  min-width: 0;
 }
 
 .contact-pixel-dialogue {
   position: absolute;
   top: 0;
   right: 20px;
-  width: 110px;
+  width: 95px;
   transform: rotate(8deg);
 }
 
 .contact-links-panel {
   position: relative;
+  width: 100%;
   background: #09090d;
   color: #f1edf5;
   border: 2px solid #09090d;
   box-shadow: 8px 8px 0 #9747ff;
-  padding: 25px;
+  padding: 24px;
 }
 
 .contact-panel-header {
   font-family: "VT323", monospace;
   font-size: 20px;
   color: #b7ff45;
-  padding-bottom: 20px;
+  padding-bottom: 16px;
   border-bottom: 1px solid #493052;
+}
+
+/* ========================================
+   PROFESSIONAL CONNECTIONS
+   ======================================== */
+
+.contact-link-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #33263e;
 }
 
 .contact-link {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
-  gap: 20px;
-  padding: 24px 5px;
-  border-bottom: 1px solid #493052;
+  gap: 13px;
+  padding: 16px 2px;
   color: #f1edf5;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(20px, 3vw, 28px);
+  font-size: 19px;
   font-weight: 600;
   text-decoration: none;
-  transition: padding 150ms, color 150ms;
+  transition: color 150ms;
 }
 
-.contact-link:last-child {
-  border-bottom: 0;
+.contact-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  flex-shrink: 0;
+  color: #a970ff;
+  transition: color 150ms;
 }
 
-.contact-link-number {
-  color: #9747ff;
-  font-family: "VT323", monospace;
-  font-size: 21px;
+.contact-link-icon svg {
+  display: block;
 }
 
 .contact-link-arrow {
   color: #b7ff45;
+  font-size: 21px;
   margin-left: auto;
+  transition: transform 150ms;
 }
 
-.contact-link:hover {
+.contact-link:hover,
+.contact-link:focus-visible {
   color: #ff2e93;
-  padding-left: 12px;
 }
+
+.contact-link:hover .contact-link-icon,
+.contact-link:focus-visible .contact-link-icon {
+  color: #ff2e93;
+}
+
+.contact-link:hover .contact-link-arrow,
+.contact-link:focus-visible .contact-link-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ========================================
+   COPY EMAIL BUTTON
+   ======================================== */
+
+.contact-copy-email {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid #493052;
+  border-radius: 0;
+  padding: 7px 9px;
+  color: #aaa2b4;
+  font-family: "VT323", monospace;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 150ms,
+    border-color 150ms,
+    background 150ms;
+}
+
+.contact-copy-email:hover,
+.contact-copy-email:focus-visible {
+  color: #09090d;
+  background: #b7ff45;
+  border-color: #b7ff45;
+}
+
+/* ========================================
+   CASUAL SOCIAL CONNECTIONS
+   ======================================== */
+
+.contact-elsewhere {
+  padding-top: 20px;
+}
+
+.contact-elsewhere-title {
+  color: #aaa2b4;
+  font-family: "VT323", monospace;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.contact-casual-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-casual-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: transparent;
+  border: 1px solid #493052;
+  color: #aaa2b4;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color 150ms,
+    border-color 150ms,
+    box-shadow 150ms,
+    transform 150ms;
+}
+
+.contact-casual-link svg {
+  color: #a970ff;
+  flex-shrink: 0;
+}
+
+.contact-casual-arrow {
+  color: #9747ff;
+  font-size: 15px;
+}
+
+.contact-casual-link:hover,
+.contact-casual-link:focus-visible {
+  color: #f1edf5;
+  border-color: #9747ff;
+  box-shadow: 3px 3px 0 #9747ff;
+  transform: translate(-2px, -2px);
+}
+
+.contact-link:focus-visible,
+.contact-copy-email:focus-visible,
+.contact-casual-link:focus-visible {
+  outline: 2px solid #b7ff45;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   BOTTOM STRIP
+   ======================================== */
 
 .contact-bottomline {
   border-top: 1px solid #09090d;
   padding-top: 20px;
 }
 
-/* Responsive */
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
 
 @media (max-width: 1000px) {
   .art-contact-inner {
@@ -186,7 +329,7 @@
   }
 
   .contact-right {
-    padding-top: 80px;
+    padding-top: 75px;
   }
 
   .contact-pixel-dialogue {
@@ -199,8 +342,44 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 480px) {
+  .contact-links-panel {
+    padding: 18px;
+    box-shadow: 5px 5px 0 #9747ff;
+  }
+
   .contact-link {
+    font-size: 17px;
+    gap: 10px;
+    padding: 15px 0;
+  }
+
+  .contact-copy-email {
+    font-size: 15px;
+    padding: 6px 7px;
+  }
+
+  .contact-elsewhere-title {
+    font-size: 16px;
+  }
+
+  .contact-casual-link {
+    padding: 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-link,
+  .contact-link-icon,
+  .contact-link-arrow,
+  .contact-copy-email,
+  .contact-casual-link {
     transition: none;
+  }
+
+  .contact-casual-link:hover,
+  .contact-casual-link:focus-visible,
+  .contact-link:hover .contact-link-arrow {
+    transform: none;
   }
 }

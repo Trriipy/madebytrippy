@@ -1,13 +1,54 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { PersonalInfo, socials } from "../data";
 import { asset } from "../utils";
+import Icon from "./Icon";
 import "../Styles/contact.css";
 
 const Contact: React.FC = () => {
+  const [copyStatus, setCopyStatus] = useState("COPY");
+
+  const professionalOrder = ["Email", "LinkedIn", "GitHub"];
+
+  const professionalSocials = socials
+    .filter((social) =>
+      professionalOrder.includes(social.label)
+    )
+    .sort(
+      (a, b) =>
+        professionalOrder.indexOf(a.label) -
+        professionalOrder.indexOf(b.label)
+    );
+
+  const casualSocials = socials.filter(
+    (social) => !professionalOrder.includes(social.label)
+  );
+
+  const emailSocial = socials.find(
+    (social) => social.url.startsWith("mailto:")
+  );
+
+  const emailAddress = emailSocial
+    ? emailSocial.url.replace("mailto:", "").split("?")[0]
+    : "";
+
+  const copyEmail = async () => {
+    if (!emailAddress) return;
+
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopyStatus("COPIED!");
+    } catch {
+      setCopyStatus("FAILED");
+    }
+
+    window.setTimeout(() => {
+      setCopyStatus("COPY");
+    }, 2000);
+  };
+
   return (
     <section id="contact" className="art-contact">
-
       <div className="art-contact-inner">
 
         <div className="contact-topline">
@@ -20,14 +61,13 @@ const Contact: React.FC = () => {
           <div className="contact-copy">
 
             <h2>
-              LET'S
+              NEW
               <br />
-              TALK<span>.</span>
+              QUEST<span>?</span>
             </h2>
 
             <p className="contact-lead">
-              Have a project, an opportunity,
-              or just something interesting to share?
+              Looking for another player on your team?
             </p>
 
             <p className="contact-description">
@@ -35,9 +75,9 @@ const Contact: React.FC = () => {
             </p>
 
             <div className="contact-sticker">
-              GOOD THINGS START
+              CURRENT OBJECTIVE:
               <br />
-              WITH A CONVERSATION.
+              GET HIRED.
             </div>
 
           </div>
@@ -86,45 +126,117 @@ const Contact: React.FC = () => {
                 SELECT CONNECTION //
               </div>
 
-              {socials.map((social, index) => (
-                <a
-                  key={social.label}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-link"
-                >
+              <div className="contact-professional">
 
-                  <span className="contact-link-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                {professionalSocials.map((social) => (
+                  <div
+                    className="contact-link-row"
+                    key={social.label}
+                  >
+                    <a
+                      href={social.url}
+                      target={
+                        social.url.startsWith("mailto:")
+                          ? undefined
+                          : "_blank"
+                      }
+                      rel="noopener noreferrer"
+                      className="contact-link"
+                    >
+                      <span className="contact-link-icon">
+                        <Icon name={social.icon} size={20} />
+                      </span>
 
-                  <span>{social.label}</span>
+                      <span>{social.label}</span>
 
-                  <span className="contact-link-arrow">
-                    ↗
-                  </span>
+                      <span className="contact-link-arrow">
+                        ↗
+                      </span>
+                    </a>
 
-                </a>
-              ))}
+                    {social.url.startsWith("mailto:") && (
+                      <button
+                        type="button"
+                        className="contact-copy-email"
+                        onClick={copyEmail}
+                        aria-label="Copy email address"
+                        title="Copy email address"
+                        aria-live="polite"
+                      >
+                        {copyStatus}
+                      </button>
+                    )}
+                  </div>
+                ))}
 
-              {PersonalInfo.cvUrl && (
-                <a
-                  href={asset(PersonalInfo.cvUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-link"
-                >
-                  <span className="contact-link-number">
-                    {String(socials.length + 1).padStart(2, "0")}
-                  </span>
+                {PersonalInfo.cvUrl && (
+                  <div className="contact-link-row">
+                    <a
+                      href={asset(PersonalInfo.cvUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-link"
+                    >
+                      <span className="contact-link-icon">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M6 2h8l5 5v15H6z" />
+                          <path d="M14 2v6h5" />
+                          <path d="M9 12h7M9 16h7" />
+                        </svg>
+                      </span>
 
-                  <span>Resume / CV</span>
+                      <span>Resume / CV</span>
 
-                  <span className="contact-link-arrow">
-                    ↗
-                  </span>
-                </a>
+                      <span className="contact-link-arrow">
+                        ↗
+                      </span>
+                    </a>
+                  </div>
+                )}
+
+              </div>
+
+              {casualSocials.length > 0 && (
+                <div className="contact-elsewhere">
+
+                  <div className="contact-elsewhere-title">
+                    ELSEWHERE ON THE INTERNET //
+                  </div>
+
+                  <div className="contact-casual-links">
+                    {casualSocials.map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="contact-casual-link"
+                      >
+                        <Icon
+                          name={social.icon}
+                          size={17}
+                        />
+
+                        <span>{social.label}</span>
+
+                        <span className="contact-casual-arrow">
+                          ↗
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+
+                </div>
               )}
 
             </div>
@@ -134,12 +246,11 @@ const Contact: React.FC = () => {
         </div>
 
         <div className="contact-bottomline">
-          <span>TRANSMISSION OPEN //</span>
+          <span>AWAITING NEW QUEST //</span>
           <span>■ ■ ■</span>
         </div>
 
       </div>
-
     </section>
   );
 };

@@ -2,6 +2,7 @@
 import React from "react";
 import { PersonalInfo, socials } from "../data";
 import { asset } from "../utils";
+import Icon from "./Icon";
 import "../Styles/hero.css";
 
 const PixelStar = () => (
@@ -88,10 +89,17 @@ const Hero: React.FC = () => {
                 <a
                   key={social.label}
                   href={social.url}
-                  target="_blank"
+                  target={
+                    social.url.startsWith("mailto:")
+                      ? undefined
+                      : "_blank"
+                  }
                   rel="noopener noreferrer"
+                  className="art-social-icon"
+                  aria-label={social.label}
+                  data-tooltip={social.label}
                 >
-                  {social.label} ↗
+                  <Icon name={social.icon} size={21} />
                 </a>
               ))}
             </div>
